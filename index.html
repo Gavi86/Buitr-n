@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pasaporte de Viajera — Sara</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --burgundy: #6B0F1A;
+            --burgundy-dark: #3A050B;
+            --burgundy-leather: #520B13;
+            --gold: #D4AF37;
+            --gold-light: #F3E5AB;
+            --paper: #F5F0E6;
+            --paper-cream: #F8F4EB;
+            --dark: #1C1C1C;
+            --ink: #2C2A29;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            background-color: #0c0c0c;
+            color: var(--dark);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: fixed;
+        }
+
+        .ambient-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #241215 0%, #0c0c0c 100%);
+            z-index: -1;
+        }
+
+        .experience-stage {
+            width: 96vw;
+            max-width: 900px;
+            height: 92vh;
+            max-height: 620px;
+            position: relative;
+            perspective: 2000px;
+        }
+
+        /* Tapa del pasaporte en 3D real */
+        .passport-cover-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.15) 0%, transparent 40%), linear-gradient(135deg, var(--burgundy-dark) 0%, var(--burgundy-leather) 50%, var(--burgundy) 100%);
+            border-radius: 6px 16px 16px 6px;
+            box-shadow: -15px 25px 40px rgba(0,0,0,0.8), inset 0 0 50px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 20px;
+            color: var(--gold);
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            z-index: 20;
+            transform-origin: left center;
+            transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+            backface-visibility: hidden;
+        }
+
+        .passport-cover-container::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: rgba(0,0,0,0.4);
+            border-left: 2px dashed rgba(212, 175, 55, 0.3);
+            border-right: 2px dashed rgba(212, 175, 55, 0.3);
+        }
+
+        .passport-cover-container.open {
+            transform: rotateY(-145deg) translateZ(-10px);
+            box-shadow: -30px 20px 50px rgba(0,0,0,0.9);
+        }
+
+        .passport-header-text {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 4px;
+            font-size: 0.75rem;
+            text-align: center;
+            text-transform: uppercase;
+            color: var(--gold-light);
+        }
+
+        .passport-center-seal {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .plane-icon {
+            width: 40px;
+            height: 40px;
+            fill: var(--gold);
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+        }
+
+        .passport-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 5px;
+            color: var(--gold);
+            text-align: center;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.7);
+        }
+
+        .luggage-tag {
+            background: var(--paper);
+            color: var(--dark);
+            padding: 6px 14px;
+            border-radius: 3px;
+            font-family: 'Special Elite', cursive;
+            font-size: 0.75rem;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+            transform: rotate(-2deg);
+            border: 1px dashed #b5a48b;
+        }
+
+        .start-btn {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            padding: 10px 28px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .start-btn:hover, .start-btn:active {
+            background: var(--gold);
+            color: var(--burgundy-dark);
+        }
+
+        /* Interior del Pasaporte */
+        .passport-interior {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--paper);
+            border-radius: 6px 12px 12px 6px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6), inset 0 0 60px rgba(180, 160, 130, 0.15);
+            display: flex;
+            flex-direction: column;
+            padding: 14px 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease 0.3s;
+            background-image: radial-gradient(#dfd6c4 0.8px, transparent 0.8px);
+            background-size: 14px 14px;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .passport-interior.active {
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 30;
+        }
+
+        .journey-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(107, 15, 26, 0.15);
+            padding-bottom: 6px;
+            flex-shrink: 0;
+            height: 38px;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1px;
+            opacity: 0.35;
+            transition: all 0.3s ease;
+            color: var(--dark);
+        }
+
+        .progress-step.active {
+            opacity: 1;
+            color: var(--burgundy);
+            transform: scale(1.03);
+        }
+
+        .progress-step.completed {
+            opacity: 0.8;
+            color: var(--gold);
+        }
+
+        .progress-step span {
+            font-size: 0.55rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .progress-icon {
+            font-size: 0.8rem;
+        }
+
+        .content-stage {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 10px 0;
+            position: relative;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .question-wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: space-between;
+            animation: fadeInQuestion 0.3s ease forwards;
+        }
+
+        @keyframes fadeInQuestion {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-counter {
+            font-family: 'Special Elite', cursive;
+            font-size: 0.7rem;
+            color: var(--burgundy);
+            margin-bottom: 2px;
+            letter-spacing: 1px;
+        }
+
+        .question-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            flex: 1;
+            align-content: start;
+            min-height: 0;
+        }
+
+        .option-card {
+            background: var(--paper-cream);
+            border: 1px solid rgba(107, 15, 26, 0.2);
+            padding: 10px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.78rem;
+            color: var(--ink);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            display: flex;
+            align-items: center;
+            line-height: 1.25;
+        }
+
+        .option-card:hover, .option-card:active {
+            background: #fff;
+            border-color: var(--burgundy);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(107, 15, 26, 0.08);
+        }
+
+        /* Sellos */
+        .stamp-overlay {
+            position: absolute;
+            bottom: 25px;
+            right: 10px;
+            border: 3px double var(--burgundy);
+            color: var(--burgundy);
+            padding: 6px 12px;
+            font-family: 'Special Elite', cursive;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            transform: rotate(-12deg) scale(0.8);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: rgba(245, 240, 230, 0.85);
+            z-index: 10;
+        }
+
+        .stamp-overlay.stamp-active {
+            opacity: 0.9;
+            transform: rotate(-10deg) scale(1);
+        }
+
+        /* Análisis y Podio */
+        .analysis-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            height: 100%;
+            padding: 2px 0;
+        }
+
+        .analysis-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--burgundy);
+            margin-bottom: 2px;
+        }
+
+        .profile-badge {
+            font-family: 'Special Elite', cursive;
+            background: var(--burgundy);
+            color: var(--gold);
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 0.72rem;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        .podium-box {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            width: 100%;
+            margin: 4px 0;
+        }
+
+        .podium-item {
+            background: var(--paper-cream);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            padding: 6px 10px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+        }
+
+        .podium-item.winner {
+            border-color: var(--burgundy);
+            background: #fff;
+            border-left: 4px solid var(--burgundy);
+        }
+
+        .podium-info h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.88rem;
+            color: var(--burgundy);
+        }
+
+        .podium-info p {
+            font-size: 0.68rem;
+            color: var(--ink);
+        }
+
+        .podium-score {
+            font-family: 'Special Elite', cursive;
+            font-size: 0.8rem;
+            color: var(--gold);
+            background: var(--burgundy-dark);
+            padding: 3px 6px;
+            border-radius: 3px;
+        }
+
+        /* Cine / Impresión */
+        .cinema-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.85);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+        }
+
+        .cinema-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .printer-slot {
+            width: 360px;
+            height: 200px;
+            background: #181818;
+            border: 4px solid #282828;
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.9);
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .printer-slot::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            width: 300px;
+            height: 5px;
+            background: #080808;
+            border-radius: 3px;
+        }
+
+        .boarding-pass-card {
+            position: absolute;
+            top: -200px;
+            width: 330px;
+            background: #fdfbf7;
+            border-radius: 5px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            border-left: 4px solid var(--burgundy);
+            transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .boarding-pass-card.printing {
+            transform: translateY(210px);
+        }
+
+        .bp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed #d1c7b7;
+            padding-bottom: 4px;
+        }
+
+        .bp-title {
+            font-family: 'Special Elite', cursive;
+            font-size: 0.7rem;
+            color: var(--burgundy);
+        }
+
+        .bp-dest {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* Revelación Final */
+        .reveal-view {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+        }
+
+        .destination-illustration-frame {
+            width: 100%;
+            height: 100px;
+            border-radius: 5px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e6dfd1;
+            flex-shrink: 0;
+        }
+
+        .destination-svg-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .destination-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            color: var(--burgundy);
+            letter-spacing: 1px;
+            margin: 2px 0;
+        }
+
+        .destination-desc {
+            font-size: 0.73rem;
+            line-height: 1.25;
+            color: var(--ink);
+            max-width: 580px;
+        }
+
+        .destination-tips {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            width: 100%;
+            background: var(--paper-cream);
+            border: 1px dashed rgba(107, 15, 26, 0.3);
+            padding: 6px 10px;
+            border-radius: 4px;
+            text-align: left;
+        }
+
+        .tip-box h5 {
+            font-family: 'Special Elite', cursive;
+            font-size: 0.63rem;
+            color: var(--burgundy);
+            margin-bottom: 1px;
+        }
+
+        .tip-box p {
+            font-size: 0.68rem;
+            color: var(--dark);
+            line-height: 1.15;
+        }
+
+        .final-blessing {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.8rem;
+            color: var(--burgundy);
+        }
+
+        @media(max-width: 768px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+            .experience-stage {
+                width: 98vw;
+                height: 94vh;
+            }
+            .destination-tips {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+            .destination-illustration-frame {
+                height: 85px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <div class="experience-stage" id="experienceStage">
+        <!-- TAPA DEL PASAPORTE -->
+        <div class="passport-cover-container" id="passportCover">
+            <div class="passport-header-text">Unión de Viajeras del Mundo</div>
+            <div class="passport-center-seal">
+                <svg class="plane-icon" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                <div class="passport-title">PASAPORTE</div>
+                <div class="luggage-tag">EDICIÓN ESPECIAL • SARA</div>
+            </div>
+            <button class="start-btn" id="startBtn">COMENZAR EL VIAJE</button>
+        </div>
+
+        <!-- INTERIOR DEL PASAPORTE -->
+        <div class="passport-interior" id="passportInterior">
+            <div class="journey-progress" id="journeyProgress"></div>
+            <div class="content-stage" id="contentStage"></div>
+        </div>
+    </div>
+
+    <!-- CINE / IMPRESIÓN -->
+    <div class="cinema-overlay" id="cinemaOverlay">
+        <div class="printer-slot">
+            <div class="boarding-pass-card" id="boardingPassCard">
+                <div class="bp-header">
+                    <span class="bp-title">BOARDING PASS • SARA</span>
+                    <span id="bpCode">SARA-VIP-2026</span>
+                </div>
+                <div class="bp-dest" id="bpDestName">PARÍS</div>
+                <p style="font-size:0.75rem; color:#555;" id="bpDescText">Destino emitido con éxito por afinidad emocional.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const destinationsData = {
+            'Escocia': {
+                profile: 'Alma Libre Aventurera',
+                desc: 'Sara, tu espíritu indomable busca horizontes abiertos, castillos envueltos en bruma y una conexión profunda con la naturaleza salvaje.',
+                experience: 'Recorrer las Highlands y perderse frente a un lago brumoso.',
+                gastaste: 'Un auténtico haggis tradicional acompañado de un sorbo de whisky de malta.',
+                svg: `<svg class="destination-svg-bg" viewBox="0 0 400 180" preserveAspectRatio="none"><defs><linearGradient id="esc" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a3b4c"/><stop offset="100%" stop-color="#7a8c9e"/></linearGradient></defs><rect fill="url(#esc)" width="400" height="180"/><path fill="#1a2530" d="M0 140 Q100 90 200 130 T400 110 L400 180 L0 180 Z"/><path fill="#0d1217" d="M0 160 Q150 110 300 150 T400 140 L400 180 L0 180 Z"/></svg>`
+            },
+            'Roma': {
+                profile: 'Exploradora Clásica',
+                desc: 'Sara, te apasionan las piedras milenarias, el arte eterno y el latido vibrante de una ciudad museo donde cada rincón cuenta una historia.',
+                experience: 'Lanzar una moneda en la Fontana di Trevi al caer la noche.',
+                gastaste: 'Unos auténticos spaghetti alla carbonara en una trattoria del Trastevere.',
+                svg: `<svg class="destination-svg-bg" viewBox="0 0 400 180" preserveAspectRatio="none"><defs><linearGradient id="rom" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8c4a32"/><stop offset="100%" stop-color="#d99b77"/></linearGradient></defs><rect fill="url(#rom)" width="400" height="180"/><path fill="#5c2e1e" d="M50 180 L50 90 Q80 60 110 90 L110 180 Z M140 180 L140 70 Q180 40 220 70 L220 180 Z M280 180 L280 100 Q310 70 340 100 L340 180 Z"/></svg>`
+            },
+            'París': {
+                profile: 'Romántica Urbana',
+                desc: 'Sara, tu corazón viajero busca la elegancia, la sofisticación, el arte bohemio y los paseos inolvidables junto a los muelles del Sena.',
+                experience: 'Pasear al atardecer contemplando los puentes históricos iluminados.',
+                gastaste: 'Un croissant recién horneado y un café au lait en una terraza clásica.',
+                svg: `<svg class="destination-svg-bg" viewBox="0 0 400 180" preserveAspectRatio="none"><defs><linearGradient id="par" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3a4a5c"/><stop offset="100%" stop-color="#8fa3bc"/></linearGradient></defs><rect fill="url(#par)" width="400" height="180"/><polygon fill="#1f2833" points="200,20 215,180 185,180"/><path fill="#1f2833" d="M170 180 L230 180 L220 130 L180 130 Z"/></svg>`
+            },
+            'Ámsterdam': {
+                profile: 'Espíritu Creativo',
+                desc: 'Sara, valoras la libertad estética, el diseño vanguardista, los canales tranquilos y la inspiración que brota en cada esquina.',
+                experience: 'Explorar la ciudad en bicicleta descubriendo estudios de arte ocultos.',
+                gastaste: 'Unos deliciosos poffertjes tradicionales con mantequilla y azúcar glass.',
+                svg: `<svg class="destination-svg-bg" viewBox="0 0 400 180" preserveAspectRatio="none"><defs><linearGradient id="ams" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1f4e5b"/><stop offset="100%" stop-color="#6ea8b5"/></linearGradient></defs><rect fill="url(#ams)" width="400" height="180"/><path fill="#112c33" d="M60 180 L60 100 L90 70 L120 100 L120 180 Z M160 180 L160 80 L190 50 L220 80 L220 180 Z M260 180 L260 90 L290 60 L320 90 L320 180 Z"/></svg>`
+            },
+            'Praga': {
+                profile: 'Soñadora Histórica',
+                desc: 'Sara, te cautivan los cuentos de hada góticos, las torres doradas y la atmósfera misteriosa que envuelve sus callejuelas medievales.',
+                experience: 'Cruzar el Puente de Carlos al amanecer antes de que despierte la ciudad.',
+                gastaste: 'Un dulce tradicional trdelník recién hecho en la Plaza de la Ciudad Vieja.',
+                svg: `<svg class="destination-svg-bg" viewBox="0 0 400 180" preserveAspectRatio="none"><defs><linearGradient id="pra" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a3547"/><stop offset="100%" stop-color="#a3829e"/></linearGradient></defs><rect fill="url(#pra)" width="400" height="180"/><path fill="#2c1e2b" d="M80 180 L80 80 L110 60 L140 80 L140 180 Z M220 180 L220 70 L250 45 L280 70 L280 180 Z"/></svg>`
+            },
+            'Berlín': {
+                profile: 'Innovadora Cultural',
+                desc: 'Sara, disfrutas del arte urbano contemporáneo, la energía underground, la historia moderna y la libertad absoluta de expresión.',
+                experience: 'Recorrer las galerías de arte alternativo y los murales históricos.',
+                gastaste: 'Una emblemática currywurst callejera al estilo berlineso.',
+                svg: `<svg class="destination-svg-bg" viewBox="0 0 400 180" preserveAspectRatio="none"><defs><linearGradient id="ber" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#54483a"/><stop offset="100%" stop-color="#b09e87"/></linearGradient></defs><rect fill="url(#ber)" width="400" height="180"/><rect fill="#332a1e" x="160" y="40" width="80" height="140"/><rect fill="#1c160e" x="180" y="20" width="40" height="160"/></svg>`
+            },
+            'Milán': {
+                profile: 'Viajera Sofisticada',
+                desc: 'Sara, aprecias el diseño de alta costura, la arquitectura imponente del Duomo y el estilo de vida elegante y vanguardista.',
+                experience: 'Contemplar la majestuosidad arquitectónica del Duomo desde una azotea exclusiva.',
+                gastaste: 'Un tradicional risotto alla milanese en pleno Quadrilatero della Moda.',
+                svg: `<svg class="destination-svg-bg" viewBox="0 0 400 180" preserveAspectRatio="none"><defs><linearGradient id="mil" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3d424a"/><stop offset="100%" stop-color="#959fae"/></linearGradient></defs><rect fill="url(#mil)" width="400" height="180"/><path fill="#22262d" d="M150 180 L200 40 L250 180 Z"/></svg>`
+            }
+        };
+
+        const questions = [
+            {
+                title: "¿Cómo prefieres que comience una mañana perfecta de viaje?",
+                options: [
+                    { text: "Con un café silencioso contemplando bruma y naturaleza.", scores: { 'Escocia': 3, 'Praga': 1 } },
+                    { text: "Caminando junto a canales antiguos con luz dorada.", scores: { 'Ámsterdam': 3, 'París': 2 } },
+                    { text: "En una terraza clásica con vistas a monumentos históricos.", scores: { 'Roma': 3, 'Milán': 1 } },
+                    { text: "Rodeada de diseño vanguardista y arquitectura moderna.", scores: { 'Berlín': 3, 'Milán': 2 } }
+                ]
+            },
+            {
+                title: "¿Cuál es tu estilo ideal para una cena memorable?",
+                options: [
+                    { text: "Un pub rústico junto a una chimenea con música acústica.", scores: { 'Escocia': 3, 'Praga': 2 } },
+                    { text: "Alta cocina elegante en un restaurante con historia y velas.", scores: { 'París': 3, 'Roma': 2 } },
+                    { text: "Comida fusión innovadora en un local de diseño industrial.", scores: { 'Berlín': 3, 'Ámsterdam': 1 } },
+                    { text: "Cena sofisticada con vistas panorámicas a la ciudad iluminada.", scores: { 'Milán': 3, 'París': 1 } }
+                ]
+            },
+            {
+                title: "¿Qué tipo de banda sonora acompaña mejor tus caminatas?",
+                options: [
+                    { text: "Melodías celtas e instrumentales épicas que evocan leyendas.", scores: { 'Escocia': 3, 'Praga': 1 } },
+                    { text: "Jazz clásico francés o chanson bohemia.", scores: { 'París': 3, 'Ámsterdam': 1 } },
+                    { text: "Ópera clásica o canciones italianas llenas de pasión.", scores: { 'Roma': 3, 'Milán': 2 } },
+                    { text: "Electrónica ambiental y beats modernos de vanguardia.", scores: { 'Berlín': 3, 'Ámsterdam': 2 } }
+                ]
+            },
+            {
+                title: "¿Qué formato de lectura elegirías para un viaje largo en tren?",
+                options: [
+                    { text: "Una novela de misterio ambientada en páramos brumosos.", scores: { 'Escocia': 3, 'Praga': 2 } },
+                    { text: "Poesía romántica o ensayos sobre arte clásico.", scores: { 'París': 3, 'Roma': 2 } },
+                    { text: "Manifiestos de diseño contemporáneo y arquitectura.", scores: { 'Milán': 3, 'Berlín': 1 } },
+                    { text: "Literatura alternativa y relatos urbanos vanguardistas.", scores: { 'Berlín': 3, 'Ámsterdam': 2 } }
+                ]
+            },
+            {
+                title: "¿Cuál es tu escenario arquitectónico favorito?",
+                options: [
+                    { text: "Castillos medievales de piedra esculpidos por el tiempo.", scores: { 'Escocia': 3, 'Praga': 3 } },
+                    { text: "Fachadas góticas ornamentadas y callejones empedrados.", scores: { 'Praga': 3, 'Roma': 1 } },
+                    { text: "Grandes avenidas imperiales con palacios de elegante simetría.", scores: { 'París': 3, 'Milán': 1 } },
+                    { text: "Estructuras vanguardistas de vidrio, acero y arte urbano.", scores: { 'Berlín': 3, 'Ámsterdam': 2 } }
+                ]
+            },
+            {
+                title: "¿Cómo imaginas tu refugio ideal para descansar?",
+                options: [
+                    { text: "Una cabaña de madera acogedora con vistas a valles verdes.", scores: { 'Escocia': 3, 'Praga': 1 } },
+                    { text: "Un piso señorial abuhardillado con balcón de hierro forjado.", scores: { 'París': 3, 'Roma': 1 } },
+                    { text: "Un loft minimalista de diseño vanguardista en el centro.", scores: { 'Milán': 3, 'Berlín': 2 } },
+                    { text: "Una casa histórica junto a canales tranquilos y arbolados.", scores: { 'Ámsterdam': 3, 'Praga': 1 } }
+                ]
+            },
+            {
+                title: "¿Qué tipo de atmósfera buscas para tus fotografías de viaje?",
+                options: [
+                    { text: "Naturaleza majestuosa, cielos dramáticos y horizontes libres.", scores: { 'Escocia': 3, 'Ámsterdam': 1 } },
+                    { text: "Detalles románticos, cafés con encanto y atardeceres dorados.", scores: { 'París': 3, 'Roma': 2 } },
+                    { text: "Contrastes intensos, arte callejero y estética industrial.", scores: { 'Berlín': 3, 'Milán': 1 } },
+                    { text: "Rincones melancólicos, callejones ocultos y misterio medieval.", scores: { 'Praga': 3, 'Roma': 2 } }
+                ]
+            },
+            {
+                title: "¿Cuál es tu ritmo preferido para explorar una nueva ciudad?",
+                options: [
+                    { text: "Pausado y contemplativo, conectando con la naturaleza y el silencio.", scores: { 'Escocia': 3, 'Praga': 1 } },
+                    { text: "Caminar sin rumbo fijo dejándome llevar por la belleza visual.", scores: { 'París': 3, 'Ámsterdam': 2 } },
+                    { text: "Dinámico y curioso, descubriendo historia y secretos en cada plaza.", scores: { 'Roma': 3, 'Praga': 2 } },
+                    { text: "Vibrante y moderno, buscando exposiciones y tendencias actuales.", scores: { 'Berlín': 3, 'Milán': 3 } }
+                ]
+            },
+            {
+                title: "¿Qué tipo de clima estimula más tu inspiración viajera?",
+                options: [
+                    { text: "Brumoso, fresco y cambiante con aroma a tierra húmeda.", scores: { 'Escocia': 3, 'Praga': 1 } },
+                    { text: "Templado y luminoso, perfecto para caminar al aire libre.", scores: { 'París': 3, 'Roma': 3 } },
+                    { text: "Cálido y mediterráneo, ideal para disfrutar de la vida exterior.", scores: { 'Roma': 3, 'Milán': 2 } },
+                    { text: "Fresco y dinámico, ideal para abrigarse con estilo urbano.", scores: { 'Berlín': 2, 'Ámsterdam': 3 } }
+                ]
+            },
+            {
+                title: "¿Qué prefieres llevar en tu maleta como recuerdo principal?",
+                options: [
+                    { text: "Una pieza de artesanía tradicional o textil de lana auténtica.", scores: { 'Escocia': 3, 'Praga': 1 } },
+                    { text: "Una lámina de arte antiguo o un libro de una librería centenaria.", scores: { 'París': 3, 'Roma': 2 } },
+                    { text: "Diseño de autor exclusivo o complementos vanguardistas.", scores: { 'Milán': 3, 'Berlín': 2 } },
+                    { text: "Objetos curiosos de mercadillos vintage y diseño independiente.", scores: { 'Ámsterdam': 3, 'Berlín': 2 } }
+                ]
+            },
+            {
+                title: "¿Cómo disfrutas de una tarde de ocio cultural?",
+                options: [
+                    { text: "Visitando galerías de diseño contemporáneo y arte experimental.", scores: { 'Milán': 3, 'Berlín': 3 } },
+                    { text: "Explorando museos históricos repletos de esculturas clásicas.", scores: { 'Roma': 3, 'Praga': 2 } },
+                    { text: "Paseando por librerías históricas y salones de té bohemios.", scores: { 'París': 3, 'Ámsterdam': 2 } },
+                    { text: "Caminando por senderos naturales hacia miradores solitarios.", scores: { 'Escocia': 3, 'Praga': 1 } }
+                ]
+            },
+            {
+                title: "¿Cuál es tu forma ideal de conectar con la gastronomía local?",
+                options: [
+                    { text: "Degustando platos tradicionales reconfortantes junto al fuego.", scores: { 'Escocia': 3, 'Praga': 2 } },
+                    { text: "Disfrutando de la alta cocina en restaurantes con estrellas Michelin.", scores: { 'Milán': 3, 'París': 3 } },
+                    { text: "Probando especialidades en mercados callejeros vibrantes y diversos.", scores: { 'Berlín': 3, 'Ámsterdam': 2 } },
+                    { text: "Saboreando recetas familiares tradicionales en una plaza histórica.", scores: { 'Roma': 3, 'París': 1 } }
+                ]
+            },
+            {
+                title: "¿Qué tipo de luz prefieres que bañe tus paseos urbanos?",
+                options: [
+                    { text: "La luz plateada y difusa de un cielo con nubes dinámicas.", scores: { 'Escocia': 3, 'Ámsterdam': 2 } },
+                    { text: "Los tonos dorados del atardecer reflejándose en monumentos antiguos.", scores: { 'Roma': 3, 'Praga': 3 } },
+                    { text: "La iluminación elegante de escaparates de alta costura y bulevares.", scores: { 'Milán': 3, 'París': 2 } },
+                    { text: "Luces de neón artístico y atardeceres vibrantes sobre el río.", scores: { 'Berlín': 3, 'Ámsterdam': 1 } }
+                ]
+            },
+            {
+                title: "¿Qué actividad te aporta mayor sensación de bienestar al viajar?",
+                options: [
+                    { text: "Sentir la inmensidad del paisaje natural sin ruidos artificiales.", scores: { 'Escocia': 3, 'Praga': 1 } },
+                    { text: "Sentarse en una terraza a observar el ir y venir de la gente con elegancia.", scores: { 'París': 3, 'Milán': 1 } },
+                    { text: "Descubrir rincones secretos y pasadizos medievales ocultos.", scores: { 'Praga': 3, 'Roma': 2 } },
+                    { text: "Visitar estudios de creadores locales y tiendas conceptuales.", scores: { 'Ámsterdam': 3, 'Berlín': 3 } }
+                ]
+            },
+            {
+                title: "¿Cómo valoras la importancia del diseño en tu día a día?",
+                options: [
+                    { text: "Busco la autenticidad y la durabilidad de lo artesanal y rústico.", scores: { 'Escocia': 3, 'Praga': 1 } },
+                    { text: "Aprecio la estética clásica, refinada y con herencia histórica.", scores: { 'París': 3, 'Roma': 3 } },
+                    { text: "Me fascina la elegancia impecable, el lujo discreto y la moda.", scores: { 'Milán': 3, 'París': 2 } },
+                    { text: "Valoro la experimentación libre, el diseño funcional y rompedor.", scores: { 'Berlín': 3, 'Ámsterdam': 3 } }
+                ]
+            },
+            {
+                title: "¿Qué elemento histórico despierta más tu curiosidad?",
+                options: [
+                    { text: "Clanes antiguos, leyendas de guerreros y mitos de la bruma.", scores: { 'Escocia': 3, 'Praga': 2 } },
+                    { text: "El esplendor del Imperio Romano y los vestigios arqueológicos.", scores: { 'Roma': 3, 'Milán': 1 } },
+                    { text: "Movimientos revolucionarios, corrientes literarias y arte bohemio.", scores: { 'París': 3, 'Berlín': 2 } },
+                    { text: "La transformación mercantil, el arte de los grandes maestros flamencos.", scores: { 'Ámsterdam': 3, 'Praga': 1 } }
+                ]
+            },
+            {
+                title: "¿Qué tipo de medio de transporte disfrutas más en tus escapadas?",
+                options: [
+                    { text: "Un coche clásico recorriendo carreteras escénicas infinitas.", scores: { 'Escocia': 3, 'Praga': 1 } },
+                    { text: "La bicicleta para moverme con total libertad y cercanía.", scores: { 'Ámsterdam': 3, 'Berlín': 1 } },
+                    { text: "Caminar largos tramos absorbiendo cada detalle arquitectónico.", scores: { 'Roma': 3, 'París': 3 } },
+                    { text: "El metro rápido y eficiente que conecta distritos modernos.", scores: { 'Milán': 3, 'Berlín': 2 } }
+                ]
+            },
+            {
+                title: "¿Cuál es tu relación ideal con el silencio y la tranquilidad?",
+                options: [
+                    { text: "Necesaria y profunda; busco la paz absoluta en la naturaleza.", scores: { 'Escocia': 3, 'Praga': 1 } },
+                    { text: "Equilibrada; disfruto de cafés tranquilos en medio de ciudades vivas.", scores: { 'París': 3, 'Ámsterdam': 2 } },
+                    { text: "Activa; prefiero la energía estimulante de la vida cultural constante.", scores: { 'Berlín': 3, 'Milán': 2 } },
+                    { text: "Contemplativa; me deleito en patios interiores silenciosos e históricos.", scores: { 'Roma': 3, 'Praga': 3 } }
+                ]
+            },
+            {
+                title: "¿Cómo definirías tu filosofía personal ante los viajes?",
+                options: [
+                    { text: "Una aventura para desconectar y conectar con la esencia salvaje.", scores: { 'Escocia': 3, 'Praga': 1 } },
+                    { text: "Una experiencia estética y emocional que alimenta el alma con belleza.", scores: { 'París': 3, 'Roma': 2 } },
+                    { text: "Una exploración continua de la creatividad, la moda y el diseño.", scores: { 'Milán': 3, 'Ámsterdam': 2 } },
+                    { text: "Un aprendizaje constante de la historia, la contracultura y la libertad.", scores: { 'Berlín': 3, 'Praga': 2 } }
+                ]
+            },
+            {
+                title: "¿Qué tipo de vistas te gustaría tener desde tu ventana al despertar?",
+                options: [
+                    { text: "Colinas verdes y un horizonte abierto donde respira el viento.", scores: { 'Escocia': 3, 'Praga': 1 } },
+                    { text: "Teados de zinc parisinos y chimeneas con historia.", scores: { 'París': 3, 'Roma': 1 } },
+                    { text: "Canales pacíficos con barcos tradicionales y fachadas estrechas.", scores: { 'Ámsterdam': 3, 'Berlín': 1 } },
+                    { text: "Plazas monumentales con adoquines pulidos por los siglos.", scores: { 'Roma': 3, 'Milán': 2 } }
+                ]
+            },
+            {
+                title: "¿Qué estilo de arte visual te conmueve más profundamente?",
+                options: [
+                    { text: "Paisajismo romántico y texturas naturales expresivas.", scores: { 'Escocia': 3, 'Praga': 1 } },
+                    { text: "Pintura impresionista y esculturas clásicas de gran elegancia.", scores: { 'París': 3, 'Roma': 3 } },
+                    { text: "Arte contemporáneo audaz, instalaciones y diseño digital.", scores: { 'Berlín': 3, 'Milán': 2 } },
+                    { text: "Arquitectura gótica, vidrieras iluminadas y detalles ornamentales.", scores: { 'Praga': 3, 'Ámsterdam': 2 } }
+                ]
+            },
+            {
+                title: "¿Cómo imaginas tu tarde perfecta de compras en el viaje?",
+                options: [
+                    { text: "Explorando tiendas de antigüedades y mercados de pulgas singulares.", scores: { 'Ámsterdam': 3, 'Praga': 2 } },
+                    { text: "Paseando por boutiques de alta costura en galerías acristaladas.", scores: { 'Milán': 3, 'París': 3 } },
+                    { text: "Buscando libros raros y discos de vinilo en tiendas independientes.", scores: { 'Berlín': 3, 'Ámsterdam': 2 } },
+                    { text: "Descubriendo talleres artesanos locales en callejuelas medievales.", scores: { 'Roma': 3, 'Praga': 2 } }
+                ]
+            },
+            {
+                title: "¿Qué ambiente prefieres para disfrutar de una bebida al atardecer?",
+                options: [
+                    { text: "Un refugio de piedra antiguo con calidez interior.", scores: { 'Escocia': 3, 'Praga': 1 } },
+                    { text: "Una animada terraza en bulevar con vistas a la arquitectura clásica.", scores: { 'París': 3, 'Roma': 2 } },
+                    { text: "Un bar de diseño moderno con cócteles de autor vanguardistas.", scores: { 'Milán': 3, 'Berlín': 2 } },
+                    { text: "Un café flotante o un local bohemio junto al agua.", scores: { 'Ámsterdam': 3, 'Praga': 1 } }
+                ]
+            },
+            {
+                title: "¿Qué te inspira más al contemplar una gran ciudad desde las alturas?",
+                options: [
+                    { text: "La vastitud del territorio y la fuerza inquebrantable de la historia.", scores: { 'Escocia': 3, 'Praga': 2 } },
+                    { text: "La armonía geométrica de sus monumentos y la elegancia de sus plazas.", scores: { 'París': 3, 'Roma': 3 } },
+                    { text: "El contraste dinámico entre los campanarios antiguos y la modernidad.", scores: { 'Praga': 3, 'Berlín': 2 } },
+                    { text: "La energía creativa que fluye entre distritos de diseño y moda.", scores: { 'Milán': 3, 'Ámsterdam': 2 } }
+                ]
+            },
+            {
+                title: "¿Cuál es tu mayor motivación al sellar este pasaporte viajero?",
+                options: [
+                    { text: "Vivir una experiencia inolvidable que celebre mi libertad y esencia.", scores: { 'Escocia': 3, 'París': 2, 'Roma': 2, 'Ámsterdam': 2, 'Praga': 2, 'Berlín': 2, 'Milán': 2 } },
+                    { text: "Encontrar el destino perfecto que refleje exactamente quién soy hoy.", scores: { 'París': 3, 'Roma': 3, 'Milán': 3, 'Escocia': 2, 'Ámsterdam': 2, 'Praga': 2, 'Berlín': 2 } },
+                    { text: "Regalarnos un recuerdo mágico de cumpleaños lleno de ilusión.", scores: { 'París': 3, 'Roma': 3, 'Praga': 3, 'Escocia': 2, 'Ámsterdam': 2, 'Berlín': 2, 'Milán': 2 } },
+                    { text: "Descubrir un nuevo rincón del mundo donde crear recuerdos eternos.", scores: { 'Ámsterdam': 3, 'Berlín': 3, 'Praga': 3, 'Escocia': 2, 'París': 2, 'Roma': 2, 'Milán': 2 } }
+                ]
+            }
+        ];
+
+        let currentStep = 0;
+        let scores = { 'Escocia': 0, 'Roma': 0, 'París': 0, 'Ámsterdam': 0, 'Praga': 0, 'Berlín': 0, 'Milán': 0 };
+
+        const passportCover = document.getElementById('passportCover');
+        const passportInterior = document.getElementById('passportInterior');
+        const startBtn = document.getElementById('startBtn');
+        const journeyProgress = document.getElementById('journeyProgress');
+        const contentStage = document.getElementById('contentStage');
+        const cinemaOverlay = document.getElementById('cinemaOverlay');
+        const boardingPassCard = document.getElementById('boardingPassCard');
+        const bpDestName = document.getElementById('bpDestName');
+        const bpDescText = document.getElementById('bpDescText');
+
+        startBtn.addEventListener('click', () => {
+            passportCover.classList.add('open');
+            passportInterior.classList.add('active');
+            initProgressSteps();
+            loadQuestion(0);
+        });
+
+        function initProgressSteps() {
+            journeyProgress.innerHTML = '';
+            const milestones = [
+                { label: 'INICIO', icon: '🧥' },
+                { label: 'RUTA', icon: '🧳' },
+                { label: 'SELLO', icon: '🛂' },
+                { label: 'AVION', icon: '🎫' },
+                { label: 'DESTINO', icon: '✈️' }
+            ];
+            milestones.forEach((m, idx) => {
+                const step = document.createElement('div');
+                step.className = `progress-step ${idx === 0 ? 'active' : ''}`;
+                step.id = `progStep_${idx}`;
+                step.innerHTML = `<span class="progress-icon">${m.icon}</span><span>${m.label}</span>`;
+                journeyProgress.appendChild(step);
+            });
+        }
+
+        function updateProgress(qIndex) {
+            const totalQ = questions.length;
+            const milestoneIndex = Math.floor((qIndex / totalQ) * 5);
+            for (let i = 0; i < 5; i++) {
+                const stepEl = document.getElementById(`progStep_${i}`);
+                if (stepEl) {
+                    stepEl.classList.remove('active', 'completed');
+                    if (i < milestoneIndex) stepEl.classList.add('completed');
+                    else if (i === milestoneIndex) stepEl.classList.add('active');
+                }
+            }
+        }
+
+        function loadQuestion(index) {
+            if (index >= questions.length) {
+                showAnalysis();
+                return;
+            }
+
+            updateProgress(index);
+            const q = questions[index];
+
+            contentStage.innerHTML = `
+                <div class="question-wrapper">
+                    <div>
+                        <div class="question-counter">VISADO • PREGUNTA ${index + 1} DE ${questions.length}</div>
+                        <div class="question-title">${q.title}</div>
+                    </div>
+                    <div class="options-grid" id="optionsGrid"></div>
+                </div>
+                <div class="stamp-overlay" id="stampOverlay">VISADO APROBADO</div>
+            `;
+
+            const optionsGrid = document.getElementById('optionsGrid');
+            q.options.forEach(opt => {
+                const card = document.createElement('div');
+                card.className = 'option-card';
+                card.textContent = opt.text;
+                card.addEventListener('click', () => {
+                    if (card.style.pointerEvents === 'none') return;
+                    document.querySelectorAll('.option-card').forEach(c => c.style.pointerEvents = 'none');
+
+                    for (const [dest, pts] of Object.entries(opt.scores)) {
+                        if (scores[dest] !== undefined) {
+                            scores[dest] += pts;
+                        }
+                    }
+
+                    const stamp = document.getElementById('stampOverlay');
+                    stamp.classList.add('stamp-active');
+
+                    setTimeout(() => {
+                        currentStep++;
+                        loadQuestion(currentStep);
+                    }, 550);
+                });
+                optionsGrid.appendChild(card);
+            });
+        }
+
+        function showAnalysis() {
+            updateProgress(questions.length);
+
+            const sortedDestinations = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+            const rankedWithPercentages = sortedDestinations.map(([dest, score], idx) => {
+                let percentage;
+                if (idx === 0) percentage = 94;
+                else if (idx === 1) percentage = 88;
+                else if (idx === 2) percentage = 82;
+                else percentage = Math.max(50, Math.floor(75 - (idx * 5)));
+                return { name: dest, score, percentage, profile: destinationsData[dest].profile, desc: destinationsData[dest].desc };
+            });
+
+            const winner = rankedWithPercentages[0];
+            const runnerUp = rankedWithPercentages[1];
+            const third = rankedWithPercentages[2];
+
+            contentStage.innerHTML = `
+                <div class="analysis-container question-wrapper">
+                    <div>
+                        <div class="analysis-title">ANÁLISIS DE AFINIDAD VIAJERA</div>
+                        <div class="profile-badge">${winner.profile.toUpperCase()}</div>
+                    </div>
+                    <div class="podium-box">
+                        <div class="podium-item winner">
+                            <div class="podium-info">
+                                <h4>🥇 ${winner.name} — ${winner.percentage}%</h4>
+                                <p>${winner.profile}: Romanticismo, arte y elegancia para Sara.</p>
+                            </div>
+                            <div class="podium-score">${winner.percentage}%</div>
+                        </div>
+                        <div class="podium-item">
+                            <div class="podium-info">
+                                <h4>🥈 ${runnerUp.name} — ${runnerUp.percentage}%</h4>
+                                <p>${runnerUp.profile}: Historia, misterio y encanto medieval.</p>
+                            </div>
+                            <div class="podium-score">${runnerUp.percentage}%</div>
+                        </div>
+                        <div class="podium-item">
+                            <div class="podium-info">
+                                <h4>🥉 ${third.name} — ${third.percentage}%</h4>
+                                <p>${third.profile}: Cultura clásica y pasión mediterránea.</p>
+                            </div>
+                            <div class="podium-score">${third.percentage}%</div>
+                        </div>
+                    </div>
+                    <div>
+                        <button class="start-btn" id="printBtn" style="background:var(--burgundy); color:var(--gold); border-color:var(--burgundy); padding: 8px 20px; font-size: 0.8rem;">
+                            EMITIR TARJETA DE EMBARQUE
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('printBtn').addEventListener('click', () => {
+                triggerCinemaPrinter(winner.name);
+            });
+        }
+
+        function triggerCinemaPrinter(winnerName) {
+            const data = destinationsData[winnerName];
+            bpDestName.textContent = winnerName.toUpperCase();
+            bpDescText.textContent = `Afinidad calculada: 94% • Perfil: ${data.profile}`;
+
+            cinemaOverlay.classList.add('active');
+            setTimeout(() => {
+                boardingPassCard.classList.add('printing');
+            }, 200);
+
+            setTimeout(() => {
+                cinemaOverlay.classList.remove('active');
+                showFinalReveal(winnerName);
+            }, 2200);
+        }
+
+        function showFinalReveal(winnerName) {
+            const data = destinationsData[winnerName];
+            contentStage.innerHTML = `
+                <div class="reveal-view question-wrapper">
+                    <div class="destination-illustration-frame">
+                        ${data.svg}
+                    </div>
+                    <div>
+                        <div class="question-counter" style="margin-bottom:0;">DESTINO GANADOR DEFINITIVO</div>
+                        <h2 class="destination-title">${winnerName.toUpperCase()}</h2>
+                        <p class="destination-desc">${data.desc}</p>
+                    </div>
+                    <div class="destination-tips">
+                        <div class="tip-box">
+                            <h5>EXPERIENCIA IMPRESCINDIBLE</h5>
+                            <p>${data.experience}</p>
+                        </div>
+                        <div class="tip-box">
+                            <h5>SABOREA</h5>
+                            <p>${data.gastaste}</p>
+                        </div>
+                    </div>
+                    <div class="final-blessing">
+                        “Feliz cumpleaños, Sara. Que cada sello de este pasaporte acerque tus sueños al próximo gran viaje.”
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
