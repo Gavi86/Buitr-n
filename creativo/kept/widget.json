@@ -1,1 +1,26 @@
-{"skill": "e66b5286.9898195a", "harness": "1.1", "name": "Racha creativa", "prompt": "Widget grande para la pantalla de inicio con cuatro modos que cambio con un botón: reto creativo (marca, problema y restricción en 10 minutos), desmonta la campaña (pienso el insight y toco para comprobarlo), marketing aplicado (un concepto al día con una pregunta para KOMMO, mi agencia de eventos de marca) y un paso hacia creativo (portfolio, contactos o candidaturas). Con calendario del mes, días cumplidos, racha actual y récord. Un día cuenta si completo al menos un modo. Un comodín por semana. Al marcar hecho se desbloquea algo breve para aprender. Premios por racha: 7 días un capítulo de Abstract y retos más difíciles; 30 días el libro Roba como un artista; 60 días guantes para la moto; 90 días una ruta en moto o una cena especial. Rediseño: estética editorial, creativa y dinámica, con identidad visual propia por modo; pestañas para saltar entre modos, temporizador de 10 minutos en el reto, revelación del insight, historial por meses, niveles de dificultad y premios que se marcan como disfrutados.", "look": {"level": 4, "style": "Editorial por modo", "idea": "Tu racha creativa y el entrenamiento de hoy", "hero": "Días de racha", "verdict": "Hecho o pendiente", "archetype": "headline", "palette": "coral, azul eléctrico, verde profundo y papel, según el modo", "type": "default"}, "hosts": [], "location": false, "settings": [], "connector": null, "updates": [{"kind": "clock", "origin": "inferred", "every": 1440}]}
+{
+ "skill": "e66b5286.38bd0970",
+ "harness": "1.1",
+ "name": "Racha creativa",
+ "prompt": "Widget grande para la pantalla de inicio con cuatro modos que cambio con un botón: reto creativo (marca, problema y restricción en 10 minutos), desmonta la campaña (pienso el insight y toco para comprobarlo), marketing aplicado (un concepto al día con una pregunta para KOMMO, mi agencia de eventos de marca) y un paso hacia creativo (portfolio, contactos o candidaturas). Con calendario del mes, días cumplidos, racha actual y récord. Un día cuenta si completo al menos un modo. Un comodín por semana. Al marcar hecho se desbloquea algo breve para aprender. Premios por racha: 7 días un capítulo de Abstract y retos más difíciles; 30 días el libro Roba como un artista; 60 días guantes para la moto; 90 días una ruta en moto o una cena especial. Rediseño: estética editorial, creativa y dinámica, con identidad visual propia por modo; pestañas para saltar entre modos, temporizador de 10 minutos en el reto, revelación del insight, historial por meses, niveles de dificultad y premios que se marcan como disfrutados.",
+ "look": {
+  "level": 4,
+  "style": "Editorial por modo",
+  "idea": "Tu racha creativa y el entrenamiento de hoy",
+  "hero": "Días de racha",
+  "archetype": "headline",
+  "palette": "coral, azul eléctrico, verde profundo y papel, según el modo",
+  "type": "default"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}
